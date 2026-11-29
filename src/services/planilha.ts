@@ -1,4 +1,6 @@
 import Papa from "papaparse";
+import type { Agencia, Cliente, Conta } from "../types";
+import { normalizarLista, paraAgencia, paraCliente, paraConta } from "../utils/normalizar";
 
 // Endereço base da planilha. Só o nome da aba no final é que muda.
 const URL_BASE =
@@ -9,8 +11,9 @@ export type LinhaCsv = Record<string, string>;
 
 // Busca uma aba da planilha e devolve suas linhas como uma lista de objetos.
 export async function buscarAba(nomeAba: string): Promise<LinhaCsv[]> {
-  // 1. Faz o pedido GET para o endereço da aba e espera a resposta chegar.
-  const resposta = await fetch(URL_BASE + nomeAba);
+  // 1. Faz o pedido GET. "no-store" impede o navegador de usar uma cópia
+  //    antiga guardada (cache): a planilha pode mudar a qualquer momento.
+  const resposta = await fetch(URL_BASE + nomeAba, { cache: "no-store" });
 
   // 2. Se a resposta não veio com sucesso, interrompe e avisa o erro.
   if (!resposta.ok) {
@@ -30,4 +33,26 @@ export async function buscarAba(nomeAba: string): Promise<LinhaCsv[]> {
 
   // 5. Devolve só a lista de linhas.
   return resultado.data;
+}
+
+export interface DadosBanco {
+  clientes: Cliente[];
+  contas: Conta[];
+  agencias: Agencia[];
+}
+
+// Busca as 3 abas AO MESMO TEMPO (Promise.all) e já devolve os dados
+// convertidos e tratados, prontos para o sistema usar.
+export async function buscarDadosBanco(): Promise<DadosBanco> {
+  const [linhasClientes, linhasContas, linhasAgencias] = await Promise.all([
+    buscarAba("clientes"),
+    buscarAba("contas"),
+    buscarAba("agencias"),
+  ]);
+
+  return {
+    clientes: normalizarLista(linhasClientes, paraCliente),
+    contas: normalizarLista(linhasContas, paraConta),
+    agencias: normalizarLista(linhasAgencias, paraAgencia),
+  };
 }
