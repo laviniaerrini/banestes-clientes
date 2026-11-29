@@ -3,7 +3,7 @@
 Sistema web para consulta e cadastro de clientes bancários, com suas contas e agências.
 Os dados são lidos **em tempo real** de uma planilha do Google, no formato CSV.
 
-**🔗 Acesse online:** _(link da publicação)_
+**🔗 Acesse online:** https://banestes-clientes-seven.vercel.app
 
 ## Funcionalidades
 
