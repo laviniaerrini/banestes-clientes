@@ -75,7 +75,8 @@ export function iniciais(nome: string): string {
 }
 
 // Cores dos avatares: variações de azul, com o rosa e alguns tons de apoio.
-const CORES_MEDALHAO = ["#004a8f", "#0066cc", "#c2255f", "#0e7490", "#4338ca", "#047857", "#1d4ed8", "#9d174d"];
+// Todas escuras o suficiente para ter bom contraste sobre o fundo claro (acessibilidade).
+const CORES_MEDALHAO = ["#004a8f", "#0057b8", "#b3195a", "#0b5566", "#3730a3", "#045c40", "#1e40af", "#8a1546"];
 
 // Escolhe sempre a mesma cor para o mesmo nome (para o avatar).
 // Soma os códigos das letras e usa o resto da divisão para escolher a cor.
