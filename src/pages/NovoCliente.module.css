@@ -1,0 +1,222 @@
+.corpo {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 1.5rem;
+  align-items: start;
+  margin-top: -3rem;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.legendaObrigatorio {
+  order: 1;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+/* Cada seção do formulário é um card. */
+.secao {
+  margin: 0;
+  padding: 1.4rem 1.5rem 1.5rem;
+  min-width: 0;
+}
+
+.secao legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 1.1rem;
+  padding: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--azul-escuro);
+}
+
+.grade {
+  clear: both;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem 1.25rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.largo {
+  grid-column: 1 / -1;
+}
+
+.campo label {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.obrigatorio {
+  color: var(--rosa);
+  font-weight: 700;
+}
+
+.campo input,
+.campo select {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-p);
+  background: var(--fundo);
+  font-size: 1rem;
+  transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+}
+
+.campo select {
+  padding-right: 2.25rem;
+  appearance: none;
+  background: var(--fundo)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E")
+    no-repeat right 0.85rem center;
+  cursor: pointer;
+}
+
+.campo input::placeholder {
+  color: #94a3b8;
+}
+
+.campo input:hover,
+.campo select:hover {
+  border-color: #cbd5e1;
+}
+
+.campo input:focus,
+.campo select:focus {
+  outline: none;
+  border-color: var(--azul-vibrante);
+  background-color: var(--superficie);
+  box-shadow: 0 0 0 4px rgb(0 102 204 / 0.15);
+}
+
+/* Campo com erro: borda e fundo vermelhos. */
+.comErro input,
+.comErro select {
+  border-color: var(--erro);
+  background-color: var(--erro-claro);
+}
+
+.comErro input:focus,
+.comErro select:focus {
+  border-color: var(--erro);
+  box-shadow: 0 0 0 4px rgb(239 68 68 / 0.15);
+}
+
+.dica {
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+}
+
+/* O "⚠" vem do CSS para não ser lido pelo leitor de tela. */
+.erro {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--erro-texto);
+}
+
+.erro::before {
+  content: "⚠ ";
+}
+
+.acoes {
+  order: 2;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+/* ---------- Pré-visualização ---------- */
+
+.lateral {
+  position: sticky;
+  top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.previa {
+  overflow: hidden;
+  padding: 1.25rem;
+  box-shadow: var(--sombra-m);
+}
+
+.previaPerfil {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1rem -1.25rem 1rem;
+  padding: 1.5rem 1rem 1.25rem;
+  background: var(--gradiente-azul);
+  color: #fff;
+  text-align: center;
+}
+
+.previaNome {
+  font-size: 1.15rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.previaDoc {
+  font-size: 0.85rem;
+  color: rgb(255 255 255 / 0.8);
+  font-variant-numeric: tabular-nums;
+}
+
+.previaAgencia {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-weight: 600;
+}
+
+.aviso {
+  font-size: 0.82rem;
+  color: var(--texto-suave);
+}
+
+/* ---------- Telas médias e pequenas ---------- */
+
+@media (max-width: 900px) {
+  .corpo {
+    grid-template-columns: 1fr;
+  }
+
+  /* No celular a pré-visualização some: o formulário é o mais importante. */
+  .lateral {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .secao {
+    padding: 1.15rem;
+  }
+
+  .grade {
+    grid-template-columns: 1fr;
+  }
+
+  .acoes {
+    flex-direction: column-reverse;
+  }
+
+  .acoes > * {
+    width: 100%;
+  }
+}

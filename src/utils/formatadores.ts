@@ -49,6 +49,23 @@ export function formatarCpfCnpj(cpfCnpj: string): string {
   return cpfCnpj.replace(/^(\d{3})(\d{3})(\d{3})(\d{2})$/, "$1.$2.$3-$4");
 }
 
+// Máscara usada ENQUANTO a pessoa digita: coloca pontos, barra e traço.
+// Até 11 dígitos formata como CPF; de 12 a 14, como CNPJ.
+export function mascaraCpfCnpj(valor: string): string {
+  const d = valor.replace(/\D/g, "").slice(0, 14);
+  if (d.length <= 11) {
+    return d
+      .replace(/^(\d{3})(\d)/, "$1.$2")
+      .replace(/^(\d{3})\.(\d{3})(\d)/, "$1.$2.$3")
+      .replace(/\.(\d{3})(\d{1,2})$/, ".$1-$2");
+  }
+  return d
+    .replace(/^(\d{2})(\d)/, "$1.$2")
+    .replace(/^(\d{2})\.(\d{3})(\d)/, "$1.$2.$3")
+    .replace(/\.(\d{3})(\d)/, ".$1/$2")
+    .replace(/(\d{4})(\d{1,2})$/, "$1-$2");
+}
+
 // "Ana Souza" -> "AS" (usado no avatar)
 export function iniciais(nome: string): string {
   const partes = nome.trim().split(/\s+/);
