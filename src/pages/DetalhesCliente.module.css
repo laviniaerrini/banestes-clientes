@@ -1,0 +1,295 @@
+/* ---------- Capa com o perfil do cliente ---------- */
+
+.capa {
+  position: relative;
+  overflow: hidden;
+  background: var(--gradiente-azul);
+  color: #fff;
+  isolation: isolate;
+}
+
+.capa::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: 10%;
+  bottom: -160px;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(230 57 122 / 0.32), transparent 70%);
+}
+
+.capaInterna {
+  padding-top: 1.25rem;
+  padding-bottom: 5rem;
+}
+
+.voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 40px;
+  padding: 0.3rem 0.85rem 0.3rem 0.65rem;
+  border: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.08);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.voltar:hover {
+  background: rgb(255 255 255 / 0.16);
+}
+
+.perfil {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 1.75rem;
+}
+
+.perfilTextos {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.etiquetaCapa,
+.etiquetaNova {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.etiquetaCapa {
+  background: rgb(255 255 255 / 0.14);
+  color: #fff;
+}
+
+.etiquetaNova {
+  background: var(--rosa);
+  color: #fff;
+}
+
+.nome {
+  font-size: clamp(1.75rem, 4vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+
+.documento {
+  color: rgb(255 255 255 / 0.8);
+}
+
+/* ---------- Corpo ---------- */
+
+/* position: relative faz o corpo ser desenhado POR CIMA da capa,
+   para os indicadores (que sobem com margin negativa) ficarem visíveis. */
+.corpo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.avisoSucesso {
+  padding: 0.85rem 1.1rem;
+  border: 1px solid #a7f3d0;
+  border-radius: var(--raio-p);
+  background: var(--sucesso-claro);
+  color: var(--sucesso-texto);
+  font-weight: 600;
+}
+
+/* Indicadores sobem e ficam por cima da capa. */
+.indicadores {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: -3rem;
+  box-shadow: var(--sombra-m);
+}
+
+.indicadores > div {
+  padding: 1.1rem 1.4rem;
+}
+
+.indicadores > div + div {
+  border-left: 1px solid var(--borda);
+}
+
+.indicadores dt {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+
+.indicadores dd {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--azul-escuro);
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.bloco {
+  padding: 1.4rem 1.5rem 1.5rem;
+}
+
+.bloco h2 {
+  margin-bottom: 1.1rem;
+  font-size: 1.1rem;
+  color: var(--azul-escuro);
+}
+
+/* Ficha de dados: rótulo em cima, valor embaixo, em duas colunas. */
+.ficha {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem 1.5rem;
+}
+
+.ficha dt {
+  margin-bottom: 0.15rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.ficha dd {
+  margin: 0;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.largo {
+  grid-column: 1 / -1;
+}
+
+.vazio {
+  color: var(--texto-suave);
+  font-weight: 400;
+}
+
+/* ---------- Agência ---------- */
+
+.agenciaTopo {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--borda);
+}
+
+.agenciaIcone {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--raio-p);
+  background: var(--azul-claro);
+  color: var(--azul);
+}
+
+.agenciaNome {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.alerta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid #fde68a;
+  border-radius: var(--raio-p);
+  background: var(--alerta-claro);
+  color: var(--alerta-texto);
+}
+
+.alerta p {
+  font-size: 0.9rem;
+}
+
+/* ---------- Contas ---------- */
+
+.contasCabecalho {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.contasCabecalho h2 {
+  font-size: 1.35rem;
+  color: var(--azul-escuro);
+}
+
+.listaContas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.semContas {
+  padding: 1.5rem;
+  color: var(--texto-suave);
+}
+
+/* ---------- Telas médias e pequenas ---------- */
+
+@media (max-width: 900px) {
+  .grade {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .perfil {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .indicadores {
+    grid-template-columns: 1fr;
+  }
+
+  .indicadores > div + div {
+    border-left: 0;
+    border-top: 1px solid var(--borda);
+  }
+
+  .bloco {
+    padding: 1.15rem;
+  }
+
+  .ficha {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,145 @@
+.cartao {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem 1.35rem 1.1rem;
+  border-radius: var(--raio-g);
+  color: #fff;
+  box-shadow: var(--sombra-g);
+  isolation: isolate;
+}
+
+/* Corrente: gradiente azul. */
+.corrente {
+  background: var(--gradiente-azul);
+}
+
+/* Poupança: azul escuro com brilho rosa (o detalhe de destaque). */
+.poupanca {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #3b1a33 100%);
+}
+
+/* Círculos decorativos, como a estampa de um cartão. */
+.cartao::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -70px;
+  right: -60px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 36px solid rgb(255 255 255 / 0.06);
+}
+
+.poupanca::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -40px;
+  bottom: -80px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(230 57 122 / 0.45), transparent 70%);
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tipo {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.85);
+}
+
+/* "Chip" dourado do cartão, desenhado só com CSS. */
+.chip {
+  width: 38px;
+  height: 28px;
+  border-radius: 6px;
+  background:
+    linear-gradient(90deg, transparent 45%, rgb(0 0 0 / 0.18) 45% 55%, transparent 55%),
+    linear-gradient(0deg, transparent 45%, rgb(0 0 0 / 0.18) 45% 55%, transparent 55%),
+    linear-gradient(135deg, #f6d78b, #c99a3b);
+}
+
+.saldo {
+  display: flex;
+  flex-direction: column;
+}
+
+.saldo strong {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.legenda {
+  font-size: 0.78rem;
+  color: rgb(255 255 255 / 0.7);
+}
+
+.detalhes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.detalhes dt {
+  font-size: 0.72rem;
+  color: rgb(255 255 255 / 0.7);
+}
+
+.detalhes dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.uso {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+/* Barra de uso do limite: trilho translúcido e preenchimento rosa. */
+.barra {
+  width: 100%;
+  height: 6px;
+  border: 0;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 0.18);
+  appearance: none;
+}
+
+.barra::-webkit-meter-bar {
+  height: 6px;
+  border: 0;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 0.18);
+}
+
+.barra::-webkit-meter-optimum-value,
+.barra::-webkit-meter-suboptimum-value,
+.barra::-webkit-meter-even-less-good-value {
+  border-radius: 6px;
+  background: var(--rosa);
+}
+
+.barra::-moz-meter-bar {
+  border-radius: 6px;
+  background: var(--rosa);
+}
+
+.id {
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  color: rgb(255 255 255 / 0.6);
+}
