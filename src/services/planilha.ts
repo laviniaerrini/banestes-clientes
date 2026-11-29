@@ -26,9 +26,12 @@ export async function buscarAba(nomeAba: string): Promise<LinhaCsv[]> {
   // 4. Transforma o texto CSV em uma lista de objetos.
   //    header: usa a primeira linha como nomes dos campos.
   //    skipEmptyLines: ignora linhas vazias.
+  //    transformHeader: limpa os nomes das colunas e dá um nome único
+  //    às colunas sem título (a planilha tem várias colunas vazias sobrando).
   const resultado = Papa.parse<LinhaCsv>(texto, {
     header: true,
     skipEmptyLines: true,
+    transformHeader: (nome, indice) => nome.trim() || `coluna_sem_nome_${indice}`,
   });
 
   // 5. Devolve só a lista de linhas.

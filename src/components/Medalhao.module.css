@@ -1,0 +1,22 @@
+/* Avatar redondo com as iniciais: fundo claro e letras na cor escolhida. */
+.medalhao {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--cor-medalhao) 13%, white);
+  color: var(--cor-medalhao);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.grande {
+  width: 88px;
+  height: 88px;
+  font-size: 1.9rem;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgb(255 255 255 / 0.25);
+}

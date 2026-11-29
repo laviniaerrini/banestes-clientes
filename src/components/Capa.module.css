@@ -1,0 +1,99 @@
+.capa {
+  position: relative;
+  overflow: hidden;
+  background: var(--gradiente-azul);
+  color: #fff;
+  isolation: isolate;
+}
+
+/* Círculos decorativos translúcidos no canto direito. */
+.capa::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -180px;
+  right: -120px;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  border: 70px solid rgb(255 255 255 / 0.05);
+  box-shadow:
+    0 0 0 70px rgb(255 255 255 / 0.03),
+    inset 0 0 0 1px rgb(255 255 255 / 0.08);
+}
+
+/* Brilho rosa bem suave no canto (o detalhe de destaque). */
+.capa::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: 8%;
+  bottom: -140px;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(230 57 122 / 0.35), transparent 70%);
+}
+
+.interno {
+  padding-top: 2.25rem;
+  padding-bottom: 5.25rem;
+}
+
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+}
+
+.textos {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  max-width: 640px;
+}
+
+/* Sobretítulo com um tracinho rosa antes. */
+.sobretitulo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.8);
+}
+
+.sobretitulo::before {
+  content: "";
+  width: 24px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--rosa);
+}
+
+.titulo {
+  font-size: clamp(1.9rem, 4.2vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.descricao {
+  font-size: 1.02rem;
+  color: rgb(255 255 255 / 0.78);
+}
+
+.acao {
+  display: flex;
+  gap: 0.75rem;
+}
+
+@media (max-width: 560px) {
+  .interno {
+    padding-top: 1.75rem;
+    padding-bottom: 4.5rem;
+  }
+}

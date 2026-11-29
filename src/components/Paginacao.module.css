@@ -1,0 +1,86 @@
+.paginacao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.numeros {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.numero,
+.seta {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid transparent;
+  border-radius: var(--raio-p);
+  background: transparent;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.numero:hover {
+  background: var(--azul-claro);
+  color: var(--azul);
+}
+
+/* Página atual: azul, com um tracinho rosa embaixo. */
+.numero[aria-current="page"] {
+  position: relative;
+  background: var(--azul);
+  color: #fff;
+}
+
+.numero[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 30%;
+  right: 30%;
+  bottom: 6px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--rosa);
+}
+
+.seta {
+  padding-inline: 1rem;
+  border-color: var(--borda);
+  background: var(--superficie);
+}
+
+.seta:hover:not(:disabled) {
+  border-color: var(--azul-vibrante);
+  color: var(--azul-vibrante);
+}
+
+.seta:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.reticencias {
+  min-width: 24px;
+  text-align: center;
+  color: var(--texto-suave);
+}
+
+/* No celular, as setas ficam só com o símbolo para caber tudo. */
+@media (max-width: 560px) {
+  .seta {
+    font-size: 0;
+    padding-inline: 0;
+  }
+
+  .seta span {
+    font-size: 1rem;
+  }
+}

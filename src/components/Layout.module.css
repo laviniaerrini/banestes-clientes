@@ -1,0 +1,173 @@
+.pagina {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Fica fora da tela até receber o foco pelo teclado. */
+.pularLink {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 100;
+  padding: 0.7rem 1.1rem;
+  border-radius: var(--raio-p);
+  background: var(--rosa);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.pularLink:focus {
+  top: 1rem;
+}
+
+/* ---------- Cabeçalho ---------- */
+
+/* Mesma cor do início do banner, para os dois parecerem um bloco só. */
+.cabecalho {
+  background: var(--azul-escuro);
+  color: #fff;
+}
+
+.cabecalhoInterno {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.85rem;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.logo {
+  display: flex;
+}
+
+.marcaTexto {
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.menu {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* O NavLink coloca aria-current="page" no link da página atual. */
+.link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--raio-p);
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: rgb(255 255 255 / 0.75);
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.link:hover {
+  color: #fff;
+  background: rgb(255 255 255 / 0.08);
+}
+
+.link[aria-current="page"] {
+  color: #fff;
+  background: rgb(255 255 255 / 0.12);
+}
+
+/* Tracinho rosa embaixo da página atual: o detalhe de destaque (10%). */
+.link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: 5px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--rosa);
+}
+
+/* ---------- Conteúdo ---------- */
+
+.conteudo {
+  flex: 1;
+  padding-bottom: 4rem;
+}
+
+/* O conteúdo recebe foco ao trocar de página, mas sem mostrar contorno. */
+.conteudo:focus {
+  outline: none;
+}
+
+/* ---------- Rodapé ---------- */
+
+.rodape {
+  border-top: 1px solid var(--borda);
+  background: var(--superficie);
+}
+
+.rodapeInterno {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding-block: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+/* Bolinha verde "ao vivo", indicando dados em tempo real. */
+.pontoAoVivo {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 0.5rem;
+  border-radius: 50%;
+  background: var(--sucesso);
+  box-shadow: 0 0 0 3px var(--sucesso-claro);
+  vertical-align: 1px;
+}
+
+/* ---------- Telas pequenas (celular) ---------- */
+
+.marcaTexto,
+.link {
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .marcaTexto {
+    font-size: 1rem;
+  }
+
+  .link {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* Em telas bem estreitas, fica só o logo para o menu caber. */
+@media (max-width: 420px) {
+  .marcaTexto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+}

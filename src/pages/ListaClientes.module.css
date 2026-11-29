@@ -1,0 +1,414 @@
+/* ---------- Resumo (indicadores dentro do banner) ---------- */
+
+.resumo {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+/* Cada indicador é um bloco translúcido sobre o gradiente. */
+.resumo > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: var(--raio-m);
+  background: rgb(255 255 255 / 0.08);
+}
+
+.resumo dt {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgb(255 255 255 / 0.75);
+}
+
+.resumo dd {
+  margin: 0;
+  font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.resumo .resumoDetalhe {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: rgb(255 255 255 / 0.65);
+}
+
+/* ---------- Corpo ---------- */
+
+.corpo {
+  position: relative;
+}
+
+/* O painel sobe e fica "por cima" do banner azul. */
+.painel {
+  margin-top: -3rem;
+  padding: 1.25rem 1.5rem 1.4rem;
+  box-shadow: var(--sombra-m);
+}
+
+.painel form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.rotuloBusca {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.campoBusca {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.campoBusca svg {
+  position: absolute;
+  left: 1rem;
+  color: var(--texto-suave);
+  pointer-events: none;
+}
+
+.campoBusca input {
+  width: 100%;
+  min-height: 52px;
+  padding: 0.75rem 1rem 0.75rem 2.9rem;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-p);
+  background: var(--fundo);
+  font-size: 1rem;
+  transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+}
+
+.campoBusca input::placeholder {
+  color: var(--texto-suave);
+}
+
+.campoBusca input:focus {
+  outline: none;
+  border-color: var(--azul-vibrante);
+  background: var(--superficie);
+  box-shadow: 0 0 0 4px rgb(0 102 204 / 0.15);
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem 1rem;
+}
+
+/* Botões de opção (rádio) desenhados como um seletor de segmentos. */
+.segmentos {
+  display: inline-flex;
+  margin: 0;
+  padding: 0.25rem;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-p);
+  background: var(--fundo);
+}
+
+.segmento {
+  position: relative;
+}
+
+.segmento input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.segmento span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0.3rem 0.95rem;
+  border-radius: 7px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--texto-suave);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.segmento span:hover {
+  color: var(--azul);
+}
+
+.segmento input:checked + span {
+  background: var(--superficie);
+  color: var(--azul);
+  box-shadow: var(--sombra);
+}
+
+.segmento input:focus-visible + span {
+  outline: 3px solid var(--azul-vibrante);
+  outline-offset: 1px;
+}
+
+.selecao {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.selecao label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+
+.selecao select {
+  min-height: 44px;
+  min-width: 170px;
+  padding: 0.5rem 2.25rem 0.5rem 0.85rem;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-p);
+  background: var(--superficie)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E")
+    no-repeat right 0.85rem center;
+  appearance: none;
+  cursor: pointer;
+}
+
+.selecao select:hover {
+  border-color: var(--azul-vibrante);
+}
+
+/* ---------- Lista ---------- */
+
+.ancora {
+  scroll-margin-top: 1rem;
+}
+
+.cabecalhoLista {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin: 2.25rem 0 1rem;
+}
+
+.cabecalhoLista h2 {
+  font-size: 1.35rem;
+  color: var(--azul-escuro);
+}
+
+.contagem {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Cada cliente é uma "faixa" com colunas alinhadas. */
+.linha {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 2.2fr) minmax(0, 1.3fr) minmax(0, 1.2fr) minmax(0, 1.2fr) auto;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  padding: 0.85rem 1.25rem;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-m);
+  background: var(--superficie);
+  box-shadow: var(--sombra);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+/* Ao passar o mouse: borda azul e uma barrinha rosa à esquerda. */
+.linha::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 14px;
+  bottom: 14px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--rosa);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.linha:hover {
+  border-color: #bfd6f0;
+  box-shadow: var(--sombra-m);
+}
+
+.linha:hover::before,
+.linha:focus-within::before {
+  opacity: 1;
+}
+
+.identidade {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.nome {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--texto);
+  text-decoration: none;
+}
+
+.linha:hover .nome {
+  color: var(--azul);
+}
+
+/* O link "estica" um retângulo invisível sobre a faixa toda:
+   clicar em qualquer lugar da linha abre o cliente. */
+.nome::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--raio-m);
+}
+
+.nome:focus-visible {
+  outline: none;
+}
+
+.nome:focus-visible::after {
+  outline: 3px solid var(--azul-vibrante);
+  outline-offset: 2px;
+}
+
+.secundario {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.celula {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+  font-size: 0.92rem;
+}
+
+.valor {
+  align-items: flex-end;
+  text-align: right;
+  font-weight: 600;
+}
+
+.seta {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--superficie-2);
+  color: var(--azul);
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.linha:hover .seta {
+  background: var(--azul);
+  color: #fff;
+}
+
+.rodapeLista {
+  margin-top: 1.75rem;
+}
+
+/* ---------- Telas médias (tablet) ---------- */
+
+@media (max-width: 960px) {
+  .resumo {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .linha {
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto;
+    grid-template-areas:
+      "medalhao identidade valor seta"
+      "medalhao documento agencia seta";
+  }
+
+  .linha > :nth-child(1) {
+    grid-area: medalhao;
+  }
+  .linha > :nth-child(2) {
+    grid-area: identidade;
+  }
+  .linha > :nth-child(3) {
+    grid-area: documento;
+  }
+  .linha > :nth-child(4) {
+    grid-area: agencia;
+  }
+  .linha > :nth-child(5) {
+    grid-area: valor;
+  }
+  .linha > :nth-child(6) {
+    grid-area: seta;
+  }
+}
+
+/* ---------- Telas pequenas (celular) ---------- */
+
+@media (max-width: 600px) {
+  .painel {
+    padding: 1rem;
+  }
+
+  .segmentos {
+    width: 100%;
+  }
+
+  .segmento {
+    flex: 1;
+  }
+
+  .segmento span {
+    justify-content: center;
+    width: 100%;
+    padding-inline: 0.4rem;
+  }
+
+  .selecao {
+    flex: 1 1 140px;
+  }
+
+  .selecao select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .linha {
+    grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "medalhao identidade identidade"
+      "documento documento valor"
+      "agencia agencia agencia";
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+
+  .seta {
+    display: none;
+  }
+}

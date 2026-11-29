@@ -57,13 +57,15 @@ export function iniciais(nome: string): string {
   return (primeira + ultima).toUpperCase();
 }
 
+// Cores dos avatares: variações de azul, com o rosa e alguns tons de apoio.
+const CORES_MEDALHAO = ["#004a8f", "#0066cc", "#c2255f", "#0e7490", "#4338ca", "#047857", "#1d4ed8", "#9d174d"];
+
 // Escolhe sempre a mesma cor para o mesmo nome (para o avatar).
-// Soma os códigos das letras e usa o resto da divisão para escolher um tom.
+// Soma os códigos das letras e usa o resto da divisão para escolher a cor.
 export function corDoNome(nome: string): string {
   let soma = 0;
   for (const letra of nome) soma += letra.charCodeAt(0);
-  const tons = [205, 165, 260, 25, 330, 190, 45, 290];
-  return `hsl(${tons[soma % tons.length]} 55% 45%)`;
+  return CORES_MEDALHAO[soma % CORES_MEDALHAO.length];
 }
 
 // Nome que deve aparecer para o cliente: o nome social tem prioridade,
