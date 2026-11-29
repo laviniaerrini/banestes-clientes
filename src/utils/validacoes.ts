@@ -1,12 +1,10 @@
 import { somenteDigitos } from "./conversores";
 
 // Validação dos dígitos verificadores de CPF e CNPJ.
-// Os 2 últimos dígitos de um CPF/CNPJ são calculados a partir dos outros,
-// então dá para saber se um número foi digitado errado.
 
 export function cpfValido(valor: string): boolean {
   const cpf = somenteDigitos(valor);
-  // 11 dígitos e não pode ser tudo igual (ex.: 111.111.111-11).
+  // Sequências repetidas (111.111.111-11) passam no cálculo, mas não são válidas.
   if (cpf.length !== 11 || /^(\d)\1+$/.test(cpf)) return false;
 
   const calcularDigito = (quantidade: number) => {
@@ -26,7 +24,7 @@ export function cnpjValido(valor: string): boolean {
   if (cnpj.length !== 14 || /^(\d)\1+$/.test(cnpj)) return false;
 
   const calcularDigito = (quantidade: number) => {
-    // Os pesos vão de 2 a 9 e recomeçam, da direita para a esquerda.
+    // Pesos de 2 a 9, recomeçando, da direita para a esquerda.
     let soma = 0;
     let peso = 2;
     for (let i = quantidade - 1; i >= 0; i--) {

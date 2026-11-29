@@ -9,7 +9,6 @@ interface PropsCapa {
   children?: ReactNode;
 }
 
-// Banner do topo de cada página: gradiente azul com um detalhe em rosa.
 export function Capa({ sobretitulo, titulo, descricao, acao, children }: PropsCapa) {
   return (
     <section className={estilos.capa}>

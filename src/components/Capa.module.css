@@ -6,7 +6,6 @@
   isolation: isolate;
 }
 
-/* Círculos decorativos translúcidos no canto direito. */
 .capa::before {
   content: "";
   position: absolute;
@@ -22,7 +21,6 @@
     inset 0 0 0 1px rgb(255 255 255 / 0.08);
 }
 
-/* Brilho rosa bem suave no canto (o detalhe de destaque). */
 .capa::after {
   content: "";
   position: absolute;
@@ -55,7 +53,6 @@
   max-width: 640px;
 }
 
-/* Sobretítulo com um tracinho rosa antes. */
 .sobretitulo {
   display: flex;
   align-items: center;

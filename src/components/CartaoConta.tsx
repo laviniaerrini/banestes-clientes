@@ -2,11 +2,9 @@ import type { Conta } from "../types";
 import { formatarMoeda } from "../utils/formatadores";
 import estilos from "./CartaoConta.module.css";
 
-// Uma conta bancária desenhada como um cartão de banco.
 export function CartaoConta({ conta }: { conta: Conta }) {
   const ehCorrente = conta.tipo === "corrente";
 
-  // Quanto do limite de crédito já foi usado, em porcentagem (0 a 100).
   const creditoUsado = Math.max(0, conta.limiteCredito - conta.creditoDisponivel);
   const percentualUsado =
     conta.limiteCredito > 0 ? Math.min(100, Math.round((creditoUsado / conta.limiteCredito) * 100)) : 0;
@@ -39,7 +37,6 @@ export function CartaoConta({ conta }: { conta: Conta }) {
 
       {conta.limiteCredito > 0 ? (
         <div className={estilos.uso}>
-          {/* <meter> é o elemento HTML próprio para medidas, lido pelos leitores de tela. */}
           <meter
             className={estilos.barra}
             min={0}

@@ -14,30 +14,24 @@ import {
 } from "../utils/formatadores";
 import estilos from "./DetalhesCliente.module.css";
 
-// Página com todas as informações de um cliente, suas contas e sua agência.
 export function DetalhesCliente() {
-  // Lê o ":id" do endereço. Ex.: /clientes/CLI-001 -> id = "CLI-001"
   const { id } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
   const { clientes, contas, agencias, status, mensagemErro, recarregar } = useDados();
 
-  // Se o cliente acabou de ser cadastrado, o formulário avisa por aqui.
   const acabouDeSerCriado = Boolean((location.state as { criado?: boolean } | null)?.criado);
 
   const cliente = clientes.find((c) => c.id === id);
 
-  // Contas do cliente: ligadas pelo CPF/CNPJ (a "chave estrangeira").
   const contasDoCliente = useMemo(
     () => (cliente ? contas.filter((conta) => conta.cpfCnpjCliente === cliente.cpfCnpj) : []),
     [cliente, contas],
   );
 
-  // Agência do cliente: ligada pelo código.
   const agencia = cliente ? agencias.find((a) => a.codigo === cliente.codigoAgencia) : undefined;
 
-  // "Voltar": se a pessoa veio da lista, volta para ela do jeito que estava
-  // (com a busca e a página). Se abriu o link direto, vai para a lista.
+  // Link aberto direto não tem histórico: nesse caso, vai para a lista.
   function voltar() {
     if (location.key !== "default") navigate(-1);
     else navigate("/");
@@ -100,7 +94,6 @@ export function DetalhesCliente() {
       </section>
 
       <div className={`container ${estilos.corpo}`}>
-        {/* Números principais em destaque. */}
         <dl className={`cartao ${estilos.indicadores}`}>
           <div>
             <dt>Renda anual</dt>

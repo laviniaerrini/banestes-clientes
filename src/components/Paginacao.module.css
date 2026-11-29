@@ -33,7 +33,6 @@
   color: var(--azul);
 }
 
-/* Página atual: azul, com um tracinho rosa embaixo. */
 .numero[aria-current="page"] {
   position: relative;
   background: var(--azul);
@@ -73,7 +72,6 @@
   color: var(--texto-suave);
 }
 
-/* No celular, as setas ficam só com o símbolo para caber tudo. */
 @media (max-width: 560px) {
   .seta {
     font-size: 0;

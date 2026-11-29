@@ -1,10 +1,7 @@
 import type { ReactNode } from "react";
 import estilos from "./Feedback.module.css";
 
-// Componentes que dão retorno ao usuário: carregando, erro e "nada encontrado".
-
 export function Carregando({ texto = "Carregando dados da planilha…" }: { texto?: string }) {
-  // role="status" faz o leitor de tela anunciar o texto automaticamente.
   return (
     <div className={estilos.caixa} role="status">
       <span className={estilos.spinner} aria-hidden="true" />
@@ -20,7 +17,6 @@ interface PropsErro {
 }
 
 export function MensagemErro({ titulo = "Algo deu errado", mensagem, aoTentarNovamente }: PropsErro) {
-  // role="alert" faz o leitor de tela anunciar o erro imediatamente.
   return (
     <div className={`${estilos.caixa} ${estilos.erro}`} role="alert">
       <span className={estilos.iconeErro} aria-hidden="true">

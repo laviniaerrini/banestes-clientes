@@ -6,8 +6,7 @@ interface PropsPaginacao {
   aoMudarPagina: (pagina: number) => void;
 }
 
-// Decide quais números de página aparecem.
-// Ex.: com 10 páginas e a atual sendo 5 -> [1, "…", 4, 5, 6, "…", 10]
+// Ex.: página 5 de 10 -> [1, "…", 4, 5, 6, "…", 10]
 function paginasVisiveis(atual: number, total: number): (number | "…")[] {
   const paginas: (number | "…")[] = [];
   for (let p = 1; p <= total; p++) {

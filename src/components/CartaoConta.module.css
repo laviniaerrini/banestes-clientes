@@ -11,17 +11,14 @@
   isolation: isolate;
 }
 
-/* Corrente: gradiente azul. */
 .corrente {
   background: var(--gradiente-azul);
 }
 
-/* Poupança: azul escuro com brilho rosa (o detalhe de destaque). */
 .poupanca {
   background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #3b1a33 100%);
 }
 
-/* Círculos decorativos, como a estampa de um cartão. */
 .cartao::before {
   content: "";
   position: absolute;
@@ -60,7 +57,6 @@
   color: rgb(255 255 255 / 0.85);
 }
 
-/* "Chip" dourado do cartão, desenhado só com CSS. */
 .chip {
   width: 38px;
   height: 28px;
@@ -109,7 +105,6 @@
   gap: 0.35rem;
 }
 
-/* Barra de uso do limite: trilho translúcido e preenchimento rosa. */
 .barra {
   width: 100%;
   height: 6px;

@@ -1,36 +1,25 @@
 import { ESTADOS_CIVIS, TIPOS_CONTA } from "../types";
 import type { EstadoCivil, TipoConta } from "../types";
 
-// Funções pequenas que convertem UM valor de texto (vindo do CSV)
-// para o tipo correto. Quando o valor não pode ser entendido,
-// elas devolvem undefined, e quem chamou decide o que fazer.
-
-// Remove acentos, espaços nas pontas e deixa tudo minúsculo.
-// Ex.: "  Viúvo " -> "viuvo". Usado para comparar textos sem
-// se preocupar com maiúsculas ou acentos.
 export function simplificarTexto(valor: string): string {
   return valor
     .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
+    .replace(/[\u0300-\u036f]/g, "")
     .trim()
     .toLowerCase();
 }
 
-// Texto opcional: espaços nas pontas são removidos e
-// texto vazio vira undefined (o campo "não existe").
 export function textoOpcional(valor: string | undefined): string | undefined {
   const limpo = (valor ?? "").trim();
   return limpo === "" ? undefined : limpo;
 }
 
-// Mantém só os dígitos de um texto. Ex.: "111.222.333-44" -> "11122233344".
 export function somenteDigitos(valor: string): string {
   return valor.replace(/\D/g, "");
 }
 
-// Corrige CPF/CNPJ que perderam os zeros à esquerda na planilha.
-// Até 11 dígitos = CPF (completa até 11). De 12 a 14 = CNPJ (completa até 14).
-// Vazio, "0" ou com mais de 14 dígitos = inválido.
+// A planilha trata o documento como número e perde os zeros à esquerda.
+// Até 11 dígitos é CPF; de 12 a 14, CNPJ.
 export function normalizarCpfCnpj(valor: string | undefined): string | undefined {
   const digitos = somenteDigitos(valor ?? "");
 
@@ -41,13 +30,11 @@ export function normalizarCpfCnpj(valor: string | undefined): string | undefined
   return digitos.length <= 11 ? digitos.padStart(11, "0") : digitos.padStart(14, "0");
 }
 
-// Converte texto em número. Aceita o formato da planilha ("85000.00")
-// e também o formato brasileiro ("85.000,00"), por segurança.
+// Aceita também o formato brasileiro (85.000,00).
 export function paraNumero(valor: string | undefined): number | undefined {
   let limpo = (valor ?? "").trim().replace(/[R$\s]/g, "");
   if (limpo === "") return undefined;
 
-  // Formato brasileiro: tira os pontos de milhar e troca a vírgula por ponto.
   if (limpo.includes(",")) {
     limpo = limpo.replace(/\./g, "").replace(",", ".");
   }
@@ -56,10 +43,8 @@ export function paraNumero(valor: string | undefined): number | undefined {
   return Number.isFinite(numero) ? numero : undefined;
 }
 
-// Converte "AAAA-MM-DD" (ou "DD/MM/AAAA") em Date.
-// A data é criada no fuso horário LOCAL. Se usássemos new Date("1990-05-14"),
-// o JavaScript entenderia como meia-noite em Londres (UTC), e no Brasil
-// a data apareceria como 13/05/1990: um dia antes!
+// new Date("1990-05-14") é interpretado em UTC e mostra o dia anterior no Brasil,
+// por isso a data é montada no fuso local.
 export function paraData(valor: string | undefined): Date | undefined {
   const texto = (valor ?? "").trim();
 
@@ -75,24 +60,21 @@ export function paraData(valor: string | undefined): Date | undefined {
     return undefined;
   }
 
-  // Nos objetos Date, os meses começam do zero (janeiro = 0).
   const data = new Date(ano, mes - 1, dia);
 
-  // Garante que a data existe de verdade (ex.: 31/02 seria inválida).
+  // Rejeita datas inexistentes, como 31/02.
   const dataExiste =
     data.getFullYear() === ano && data.getMonth() === mes - 1 && data.getDate() === dia;
 
   return dataExiste ? data : undefined;
 }
 
-// Encontra o estado civil correto mesmo com variações de escrita.
-// Ex.: "casado", " CASADO ", "viuvo" -> "Casado", "Casado", "Viúvo".
+// Tolera variações como "casado" ou "viuvo".
 export function paraEstadoCivil(valor: string | undefined): EstadoCivil | undefined {
   const procurado = simplificarTexto(valor ?? "");
   return ESTADOS_CIVIS.find((opcao) => simplificarTexto(opcao) === procurado);
 }
 
-// Mesma ideia para o tipo de conta. Ex.: "Poupança" -> "poupanca".
 export function paraTipoConta(valor: string | undefined): TipoConta | undefined {
   const procurado = simplificarTexto(valor ?? "");
   return TIPOS_CONTA.find((opcao) => opcao === procurado);

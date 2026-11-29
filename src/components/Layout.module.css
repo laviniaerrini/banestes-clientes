@@ -4,7 +4,6 @@
   min-height: 100vh;
 }
 
-/* Fica fora da tela até receber o foco pelo teclado. */
 .pularLink {
   position: absolute;
   left: 1rem;
@@ -22,9 +21,6 @@
   top: 1rem;
 }
 
-/* ---------- Cabeçalho ---------- */
-
-/* Mesma cor do início do banner, para os dois parecerem um bloco só. */
 .cabecalho {
   background: var(--azul-escuro);
   color: #fff;
@@ -64,7 +60,6 @@
   list-style: none;
 }
 
-/* O NavLink coloca aria-current="page" no link da página atual. */
 .link {
   position: relative;
   display: inline-flex;
@@ -89,7 +84,6 @@
   background: rgb(255 255 255 / 0.12);
 }
 
-/* Tracinho rosa embaixo da página atual: o detalhe de destaque (10%). */
 .link[aria-current="page"]::after {
   content: "";
   position: absolute;
@@ -101,19 +95,14 @@
   background: var(--rosa);
 }
 
-/* ---------- Conteúdo ---------- */
-
 .conteudo {
   flex: 1;
   padding-bottom: 4rem;
 }
 
-/* O conteúdo recebe foco ao trocar de página, mas sem mostrar contorno. */
 .conteudo:focus {
   outline: none;
 }
-
-/* ---------- Rodapé ---------- */
 
 .rodape {
   border-top: 1px solid var(--borda);
@@ -131,7 +120,6 @@
   color: var(--texto-suave);
 }
 
-/* Bolinha verde "ao vivo", indicando dados em tempo real. */
 .pontoAoVivo {
   display: inline-block;
   width: 8px;
@@ -142,8 +130,6 @@
   box-shadow: 0 0 0 3px var(--sucesso-claro);
   vertical-align: 1px;
 }
-
-/* ---------- Telas pequenas (celular) ---------- */
 
 .marcaTexto,
 .link {
@@ -161,7 +147,6 @@
   }
 }
 
-/* Em telas bem estreitas, fica só o logo para o menu caber. */
 @media (max-width: 420px) {
   .marcaTexto {
     position: absolute;

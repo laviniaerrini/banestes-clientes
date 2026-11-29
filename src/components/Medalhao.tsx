@@ -7,8 +7,6 @@ interface PropsMedalhao {
   tamanho?: "p" | "g";
 }
 
-// Avatar redondo com as iniciais do cliente.
-// A cor é sempre a mesma para o mesmo nome.
 export function Medalhao({ nome, tamanho = "p" }: PropsMedalhao) {
   return (
     <span

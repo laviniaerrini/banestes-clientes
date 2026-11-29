@@ -9,9 +9,7 @@ import {
   textoOpcional,
 } from "./conversores";
 
-// Transformam uma linha do CSV (tudo texto) em um objeto tipado.
-// Se algum campo obrigatório estiver faltando ou for impossível de entender,
-// a linha é descartada (retorna null) e um aviso aparece no console.
+// Linhas com campo obrigatório inválido são descartadas, com aviso no console.
 
 function avisar(tabela: string, linha: LinhaCsv, motivo: string): null {
   console.warn(`[${tabela}] Linha ignorada (id: ${linha.id || "sem id"}): ${motivo}`);
@@ -39,7 +37,7 @@ export function paraCliente(linha: LinhaCsv): Cliente | null {
   if (!estadoCivil) return avisar("clientes", linha, `estado civil desconhecido "${linha.estadoCivil}"`);
   if (codigoAgencia === undefined) return avisar("clientes", linha, "código de agência inválido");
 
-  // RG "ISENTO" (comum em empresas) é tratado como "sem RG".
+  // Empresas aparecem com RG "ISENTO" na planilha.
   const rg = textoOpcional(linha.rg);
 
   return {
@@ -76,7 +74,6 @@ export function paraConta(linha: LinhaCsv): Conta | null {
     cpfCnpjCliente,
     tipo,
     saldo,
-    // Sem limite informado, consideramos que a conta não tem crédito.
     limiteCredito: limiteCredito ?? 0,
     creditoDisponivel: creditoDisponivel ?? 0,
   };
@@ -94,8 +91,7 @@ export function paraAgencia(linha: LinhaCsv): Agencia | null {
   return { id, codigo, nome, endereco: textoOpcional(linha.endereco) ?? "" };
 }
 
-// Aplica uma das funções acima em todas as linhas, descarta as inválidas
-// (null) e remove itens com id repetido, mantendo o primeiro.
+// Também descarta ids repetidos, mantendo a primeira ocorrência.
 export function normalizarLista<T extends { id: string }>(
   linhas: LinhaCsv[],
   converter: (linha: LinhaCsv) => T | null,

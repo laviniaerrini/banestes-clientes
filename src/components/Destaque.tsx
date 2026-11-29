@@ -1,8 +1,7 @@
-// Grifa (com <mark>) o trecho do texto que combina com a busca.
-// Ignora acentos e maiúsculas: buscar "jose" grifa "José".
+// Compara sem acentos: "jose" destaca "José".
 
 function semAcento(texto: string): string {
-  return texto.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  return texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 }
 
 export function Destaque({ texto, termo }: { texto: string; termo: string }) {

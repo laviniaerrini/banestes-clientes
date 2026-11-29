@@ -33,7 +33,6 @@ const VALORES_INICIAIS: DadosFormularioCliente = {
   codigoAgencia: "",
 };
 
-// Data de hoje no formato do <input type="date"> ("AAAA-MM-DD"), no fuso local.
 function hojeIso(): string {
   const hoje = new Date();
   const mes = String(hoje.getMonth() + 1).padStart(2, "0");
@@ -51,7 +50,6 @@ interface PropsCampo {
   children: ReactNode;
 }
 
-// Moldura de um campo: rótulo, o próprio campo, dica e mensagem de erro.
 function Campo({ id, rotulo, erro, dica, obrigatorio, largo, children }: PropsCampo) {
   return (
     <div className={`${estilos.campo} ${largo ? estilos.largo : ""} ${erro ? estilos.comErro : ""}`}>
@@ -79,8 +77,6 @@ function Campo({ id, rotulo, erro, dica, obrigatorio, largo, children }: PropsCa
   );
 }
 
-// Atributos de acessibilidade de cada campo: avisam ao leitor de tela
-// se o campo está com erro e onde está a mensagem que o explica.
 function ariaDoCampo(id: string, erro?: string, temDica = false) {
   return {
     id,
@@ -93,9 +89,6 @@ export function NovoCliente() {
   const { clientes, agencias, status, adicionarCliente } = useDados();
   const navigate = useNavigate();
 
-  // useForm cuida do estado de todos os campos, e o zodResolver
-  // usa o esquema do Zod para validar. mode "onTouched": valida um campo
-  // quando a pessoa sai dele, e depois a cada letra digitada.
   const {
     register,
     handleSubmit,
@@ -109,7 +102,6 @@ export function NovoCliente() {
     mode: "onTouched",
   });
 
-  // useWatch "observa" campos para a pré-visualização ao lado do formulário.
   const [nome, nomeSocial, cpfCnpj, codigoAgencia] = useWatch({
     control,
     name: ["nome", "nomeSocial", "cpfCnpj", "codigoAgencia"],
@@ -118,18 +110,16 @@ export function NovoCliente() {
   const agenciaPrevia = agencias.find((a) => String(a.codigo) === codigoAgencia);
   const ehEmpresa = somenteDigitos(cpfCnpj).length > 11;
 
-  // Só é chamada quando TODOS os campos passaram na validação.
   function salvar(dados: DadosFormularioCliente) {
     const documento = normalizarCpfCnpj(dados.cpfCnpj)!;
 
-    // Regra que depende dos dados já carregados: o CPF/CNPJ não pode repetir.
+    // Depende dos clientes carregados, por isso não fica no esquema do Zod.
     if (clientes.some((cliente) => cliente.cpfCnpj === documento)) {
       setError("cpfCnpj", { message: "Já existe um cliente com este CPF/CNPJ." });
       setFocus("cpfCnpj");
       return;
     }
 
-    // O id é gerado no próprio navegador (front-end), como o teste pede.
     const novoCliente: Cliente = {
       id: `NOVO-${crypto.randomUUID().slice(0, 8).toUpperCase()}`,
       cpfCnpj: documento,
@@ -147,7 +137,6 @@ export function NovoCliente() {
 
     adicionarCliente(novoCliente);
 
-    // Vai para a página do novo cliente, avisando que ele acabou de ser criado.
     navigate(`/clientes/${encodeURIComponent(novoCliente.id)}`, { state: { criado: true } });
   }
 
@@ -201,7 +190,6 @@ export function NovoCliente() {
                   {...ariaDoCampo("cpfCnpj", errors.cpfCnpj?.message, true)}
                   {...register("cpfCnpj")}
                   onChange={(evento) => {
-                    // Aplica a máscara antes de o formulário guardar o valor.
                     evento.target.value = mascaraCpfCnpj(evento.target.value);
                     return register("cpfCnpj").onChange(evento);
                   }}
@@ -320,7 +308,6 @@ export function NovoCliente() {
           </div>
         </form>
 
-        {/* Pré-visualização: mostra como o cliente vai aparecer, enquanto é preenchido. */}
         <aside className={estilos.lateral} aria-label="Pré-visualização do cliente">
           <div className={`cartao ${estilos.previa}`}>
             <p className="rotulo">Pré-visualização</p>

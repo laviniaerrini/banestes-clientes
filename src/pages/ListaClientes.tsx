@@ -24,9 +24,7 @@ export function ListaClientes() {
   const { clientes, contas, agencias, status, mensagemErro, recarregar } = useDados();
   const topoDaListaRef = useRef<HTMLDivElement>(null);
 
-  // A busca, os filtros e a página ficam guardados no endereço (URL),
-  // ex.: /?busca=ana&pagina=2. Assim, ao abrir um cliente e voltar,
-  // a lista continua do mesmo jeito, e dá para compartilhar o link.
+  // Busca, filtros e página ficam na URL para a lista se manter ao voltar de um cliente.
   const [parametros, setParametros] = useSearchParams();
   const busca = parametros.get("busca") ?? "";
   const filtroEstadoCivil = parametros.get("estadoCivil") ?? "";
@@ -34,7 +32,7 @@ export function ListaClientes() {
   const filtroTipo = parametros.get("tipo") ?? "";
   const paginaPedida = Math.max(1, Number(parametros.get("pagina")) || 1);
 
-  // Muda um parâmetro do endereço. Ao mudar busca ou filtro, volta para a página 1.
+  // Qualquer mudança de filtro volta para a primeira página.
   function alterarParametro(nome: string, valor: string) {
     setParametros(
       (atuais) => {
@@ -57,14 +55,12 @@ export function ListaClientes() {
     topoDaListaRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
-  // Tabela de consulta rápida: código da agência -> agência.
   const agenciaPorCodigo = useMemo(() => {
     const mapa = new Map<number, Agencia>();
     for (const agencia of agencias) mapa.set(agencia.codigo, agencia);
     return mapa;
   }, [agencias]);
 
-  // Aplica busca e filtros. useMemo só refaz a conta quando algo muda.
   const clientesFiltrados = useMemo(() => {
     const termo = simplificarTexto(busca);
     const digitos = somenteDigitos(busca);
@@ -85,13 +81,11 @@ export function ListaClientes() {
     });
   }, [clientes, busca, filtroEstadoCivil, filtroAgencia, filtroTipo]);
 
-  // Paginação: corta a lista em pedaços de 10.
   const totalPaginas = Math.max(1, Math.ceil(clientesFiltrados.length / CLIENTES_POR_PAGINA));
   const paginaAtual = Math.min(paginaPedida, totalPaginas);
   const inicio = (paginaAtual - 1) * CLIENTES_POR_PAGINA;
   const clientesDaPagina = clientesFiltrados.slice(inicio, inicio + CLIENTES_POR_PAGINA);
 
-  // Números do resumo no topo da página.
   const resumo = useMemo(
     () => ({
       patrimonio: clientes.reduce((soma, cliente) => soma + cliente.patrimonio, 0),
@@ -145,7 +139,6 @@ export function ListaClientes() {
       </Capa>
 
       <div className={`container ${estilos.corpo}`}>
-        {/* Painel de busca e filtros, "flutuando" sobre a capa. */}
         <search className={`cartao ${estilos.painel}`}>
           <form onSubmit={(evento) => evento.preventDefault()}>
             <label htmlFor="busca" className={estilos.rotuloBusca}>
@@ -244,7 +237,6 @@ export function ListaClientes() {
           <section aria-labelledby="titulo-lista">
             <div className={estilos.cabecalhoLista}>
               <h2 id="titulo-lista">Clientes</h2>
-              {/* role="status": o leitor de tela anuncia a contagem quando ela muda. */}
               <p role="status" className={estilos.contagem}>
                 {clientesFiltrados.length === 0
                   ? "Nenhum cliente encontrado"

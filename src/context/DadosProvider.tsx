@@ -8,25 +8,20 @@ import type { StatusCarregamento, ValorDados } from "./DadosContext";
 
 const DADOS_VAZIOS: DadosBanco = { clientes: [], contas: [], agencias: [] };
 
-// Componente que busca os dados da planilha e os disponibiliza
-// para todo o sistema através do DadosContext.
 export function DadosProvider({ children }: { children: ReactNode }) {
   const [dados, setDados] = useState<DadosBanco>(DADOS_VAZIOS);
   const [status, setStatus] = useState<StatusCarregamento>("carregando");
   const [mensagemErro, setMensagemErro] = useState<string>();
   const [atualizadoEm, setAtualizadoEm] = useState<Date>();
 
-  // Clientes cadastrados pelo formulário. Ficam separados para não serem
-  // apagados quando os dados da planilha são recarregados.
-  // Como ficam só na memória, somem ao recarregar a página (F5).
+  // Mantidos à parte para não serem descartados quando a planilha é recarregada.
   const [clientesNovos, setClientesNovos] = useState<Cliente[]>([]);
 
-  // Cada vez que esse número muda, o useEffect abaixo busca os dados de novo.
+  // Incrementado para disparar uma nova busca.
   const [tentativa, setTentativa] = useState(0);
 
   useEffect(() => {
-    // Evita atualizar o estado se o componente sair da tela antes da
-    // resposta chegar (ou se uma busca mais nova já tiver começado).
+    // Ignora respostas que chegam depois de o componente sair da tela ou de uma busca mais recente.
     let ativo = true;
 
     buscarDadosBanco()
@@ -45,8 +40,6 @@ export function DadosProvider({ children }: { children: ReactNode }) {
         setStatus("erro");
       });
 
-    // Função de "limpeza": o React chama quando o efeito vai ser refeito
-    // ou quando o componente sai da tela.
     return () => {
       ativo = false;
     };
@@ -59,12 +52,9 @@ export function DadosProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const adicionarCliente = useCallback((cliente: Cliente) => {
-    // Novos clientes entram no início da lista.
     setClientesNovos((anteriores) => [cliente, ...anteriores]);
   }, []);
 
-  // useMemo evita recriar o objeto a cada desenho da tela, o que faria
-  // todos os componentes que usam o Context serem redesenhados à toa.
   const valor = useMemo<ValorDados>(
     () => ({
       clientes: [...clientesNovos, ...dados.clientes],

@@ -3,9 +3,7 @@ import { ESTADOS_CIVIS } from "../types";
 import { paraData, paraNumero, somenteDigitos } from "./conversores";
 import { cpfCnpjValido } from "./validacoes";
 
-// Regras de validação do formulário de cadastro, escritas com a biblioteca Zod.
-// Todos os campos chegam do formulário como TEXTO; a conversão para os tipos
-// da interface Cliente acontece depois que tudo foi validado.
+// Os campos chegam como texto; a conversão para Cliente acontece depois da validação.
 
 const valorEmReais = (rotulo: string) =>
   z
@@ -64,5 +62,4 @@ export const esquemaCliente = z.object({
   codigoAgencia: z.string().min(1, "Selecione a agência."),
 });
 
-// Tipo gerado automaticamente a partir do esquema: os campos do formulário.
 export type DadosFormularioCliente = z.infer<typeof esquemaCliente>;

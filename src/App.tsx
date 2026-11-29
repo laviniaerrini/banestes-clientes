@@ -5,8 +5,6 @@ import { ListaClientes } from "./pages/ListaClientes";
 import { NaoEncontrada } from "./pages/NaoEncontrada";
 import { NovoCliente } from "./pages/NovoCliente";
 
-// Mapa de rotas: qual página aparece para cada endereço.
-// Todas ficam "dentro" do Layout, que desenha cabeçalho e rodapé.
 function App() {
   return (
     <Routes>

@@ -19,7 +19,6 @@
   color: var(--texto-suave);
 }
 
-/* Cada seção do formulário é um card. */
 .secao {
   margin: 0;
   padding: 1.4rem 1.5rem 1.5rem;
@@ -102,7 +101,6 @@
   box-shadow: 0 0 0 4px rgb(0 102 204 / 0.15);
 }
 
-/* Campo com erro: borda e fundo vermelhos. */
 .comErro input,
 .comErro select {
   border-color: var(--erro);
@@ -120,7 +118,6 @@
   color: var(--texto-suave);
 }
 
-/* O "⚠" vem do CSS para não ser lido pelo leitor de tela. */
 .erro {
   font-size: 0.82rem;
   font-weight: 600;
@@ -137,8 +134,6 @@
   justify-content: flex-end;
   gap: 0.75rem;
 }
-
-/* ---------- Pré-visualização ---------- */
 
 .lateral {
   position: sticky;
@@ -190,14 +185,11 @@
   color: var(--texto-suave);
 }
 
-/* ---------- Telas médias e pequenas ---------- */
-
 @media (max-width: 900px) {
   .corpo {
     grid-template-columns: 1fr;
   }
 
-  /* No celular a pré-visualização some: o formulário é o mais importante. */
   .lateral {
     display: none;
   }

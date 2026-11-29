@@ -2,7 +2,6 @@ import { Link } from "react-router";
 import { Capa } from "../components/Capa";
 import { EstadoVazio } from "../components/Feedback";
 
-// Página mostrada quando o endereço digitado não existe (erro 404).
 export function NaoEncontrada() {
   return (
     <>
